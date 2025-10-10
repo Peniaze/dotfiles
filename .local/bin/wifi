@@ -1,0 +1,10 @@
+#!/bin/env bash
+
+devices=$(nmcli device wifi list)
+devices=$(tail -n +2 <<< $devices)
+
+wifi_to_connect=$(wmenu -f 'Courier 16' -l 5 -i <<< $devices)
+
+ssid=$(echo $wifi_to_connect | cut -d ' ' -f 1)
+
+nmcli device wifi connect $ssid

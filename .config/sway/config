@@ -1,9 +1,23 @@
 font pango:iosevka nerd font regular 12
 
+# variables
+set $mod Mod4
+set $left h
+set $down j
+set $up k
+set $right l
+set $term kitty
+# set $menu tofi-drun | xargs swaymsg exec --
+set $menu wmenu-run
+
 # Brightness
 bindsym XF86MonBrightnessDown exec light -U 10
 bindsym XF86MonBrightnessUp exec light -A 10
 
+
+# Bring up ToDo list
+
+bindsym $mod+t exec open_todo_list
 
 # Volume
 bindsym XF86AudioRaiseVolume exec 'pactl set-sink-volume @DEFAULT_SINK@ +1%'
@@ -18,10 +32,18 @@ bindsym XF86AudioStop exec 'playerctl stop'
 
 # Display configuration
 output * bg #928374 solid_color
-workspace 1 output eDP-1
+workspace 1 output HDMI-A-1
 workspace 2 output HDMI-A-1
-output HDMI-A-1 pos 1920 0
-output eDP-1 pos 0 0
+workspace 3 output HDMI-A-1
+workspace 4 output HDMI-A-1
+workspace 5 output HDMI-A-1
+workspace 6 output eDP-1
+workspace 7 output eDP-1
+workspace 8 output eDP-1
+workspace 9 output eDP-1
+workspace 10 output eDP-1
+# output eDP-1 pos 0 0
+# output HDMI-A-1 pos 1920 0
 
 
 
@@ -54,18 +76,8 @@ bar {
 	swaybar_command waybar
 }
 
-# variables
-set $mod Mod4
-set $left h
-set $down j
-set $up k
-set $right l
-set $term kitty
-# set $menu tofi-drun | xargs swaymsg exec --
-set $menu wmenu-run
-
 # Toggle touchpad
-bindsym $mod+t input type:touchpad events toggle enabled disabled
+bindsym $mod+Shift+t input type:touchpad events toggle enabled disabled
 
 # Move workspace to other monitor
 bindsym $mod+Ctrl+h move workspace to output left
@@ -80,7 +92,8 @@ bindsym $mod+Shift+e exec $HOME/.config/sway/exit_sway.sh
 floating_modifier $mod normal
 
 # Toggle power on laptop display
-bindsym $mod+p output eDP-1 power toggle
+bindsym $mod+p output eDP-1 toggle
+# bindsym $mod+p output eDP-1 power toggle
 
 # more bindings
 bindsym $mod+$left focus left
@@ -101,8 +114,12 @@ bindsym $mod+Shift+Up move up
 bindsym $mod+Shift+Right move right
 
 bindsym $mod+Shift+s exec grimshot copy area
+
 bindsym Ctrl+Alt+q exec system_dialog
+bindsym $mod+semicolon exec systemctl sleep
+
 bindsym Ctrl+Alt+e exec schedule_poweroff
+bindsym $mod+Shift+b exec ~/.local/bin/toggle_bluetooth
 
 bindsym $mod+1 workspace number 1
 bindsym $mod+2 workspace number 2
@@ -131,7 +148,7 @@ bindsym $mod+s layout stacking
 bindsym $mod+w layout tabbed
 bindsym $mod+e layout toggle split
 bindsym $mod+f fullscreen
-bindsym $mod+space focus mode_toggle
+# bindsym $mod+space focus mode_toggle
 bindsym $mod+a focus parent
 bindsym $mod+r mode "resize"
 
@@ -160,5 +177,5 @@ include /etc/sway/config.d/*
 # Keyboard
 input type:keyboard {
     xkb_layout us,sk
-    xkb_options grp:win_space_toggle
+    xkb_options grp:alt_shift_toggle
 }

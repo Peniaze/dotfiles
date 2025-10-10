@@ -1,0 +1,14 @@
+#!/bin/env bash
+
+workspace_string="$(swaymsg -t get_workspaces)"
+
+if [[ "$workspace_string" =~ '10:ToDo' ]]; then
+    sway workspace 10:ToDo
+    exit 0
+fi
+
+sway focus output eDP-1
+sway workspace 10:ToDo
+
+sway exec 'kitty --override font_size=24 --hold bash -c "nvim ~/Documents/todo_list.txt"'
+# kitty --override font_size=24 --hold bash -c "nvim ~/Documents/todo_list.txt"
