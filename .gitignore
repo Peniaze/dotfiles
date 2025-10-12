@@ -92,6 +92,7 @@
 .config/plasmashellrc
 .config/powerdevilrc
 .config/powermanagementprofilesrc
+.config/qView/
 .config/session/
 .config/specialmailcollectionsrc
 .config/spectaclerc

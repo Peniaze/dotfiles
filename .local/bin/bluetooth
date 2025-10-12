@@ -1,0 +1,71 @@
+#!/bin/env python
+
+import subprocess
+from asyncio.subprocess import PIPE
+import asyncio
+import time
+import re
+
+async def read_process_output(prc, output:list):
+    while True:
+        line = await prc.stdout.readline()
+        output.append(line.decode("utf8").rstrip())
+
+async def run_bluetoothctl():
+    prc = await asyncio.create_subprocess_exec("bluetoothctl", stdin=PIPE, stdout=PIPE,
+                                   stderr=PIPE)
+    if prc.stdin is None:
+        return []
+    prc.stdin.write(b"scan on\n")
+
+    output = []
+    try:
+        await asyncio.wait_for(read_process_output(prc, output), timeout=5)
+    except TimeoutError:
+        prc.terminate()
+        return output
+    return []
+
+DEVICE_RE = re.compile(
+    r"Device (?P<MAC>(?:[0-9a-f]{2}:){5}[0-9a-f]{2}) (?P<name>.+)",
+    flags=re.IGNORECASE
+)
+
+print("Looking for devices ...")
+output = subprocess.check_output(["bluetoothctl", "devices"])
+devices = []
+for line in output.decode("utf8").splitlines():
+    mat = DEVICE_RE.search(line)
+    if mat:
+        mac, name = [mat.group(i) for i in ["MAC", "name"]]
+        devices.append(f"{mac} {name}")
+
+output = asyncio.run(run_bluetoothctl())
+for line in output:
+    mat = DEVICE_RE.search(line)
+    if mat:
+        mac, name = [mat.group(i) for i in ["MAC", "name"]]
+        devices.append(f"{mac} {name}")
+
+prc = subprocess.Popen(["wmenu", "-l 5"], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                       stderr=subprocess.STDOUT)
+devices_s = "\n".join(devices)
+
+if prc.stdin is None:
+    exit(1)
+
+# prc.stdin.write(devices_s.encode("utf8"))
+print("Waiting for wmenu")
+stdout, _ = prc.communicate(devices_s.encode("utf8"))
+
+for line in stdout.decode("utf8").splitlines():
+    mac, name = line.split(maxsplit=1)
+    subprocess.run(["bluetoothctl",
+                    "trust",
+                    mac])
+    subprocess.run(["bluetoothctl",
+                    "pair",
+                    mac])
+    subprocess.run(["bluetoothctl",
+                    "connect",
+                    mac])

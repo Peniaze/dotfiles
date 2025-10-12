@@ -2,6 +2,8 @@
 # load git-prompt.sh for nice bash/zsh git prompt
 . ~/.git-prompt.sh
 
+eval $(fzf --bash)
+
 # set the prompt command
 #   generated using bash-prompt generator @ https://bash-prompt-generator.org/
 
