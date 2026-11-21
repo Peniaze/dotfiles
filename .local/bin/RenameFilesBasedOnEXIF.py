@@ -58,7 +58,11 @@ def main():
         name = file.pop("SourceFile")
         dates = []
         for date in file.values():
-            dates.append( get_datetime(date) )
+            try:
+                date_object = get_datetime(date)
+            except ValueError:
+                continue
+            dates.append( date_object )
         path = Path(name)
         date = min(dates).strftime("%Y_%m_%d_%H_%M_%S")
         path_new = f"{date}{path.suffix}"
