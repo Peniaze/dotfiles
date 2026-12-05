@@ -2,6 +2,8 @@
 # load git-prompt.sh for nice bash/zsh git prompt
 . ~/.git-prompt.sh
 
+shopt -s nocaseglob
+
 eval $(fzf --bash)
 
 # set the prompt command
@@ -12,6 +14,7 @@ PS1='\[\e[38;5;34m\]\u@\[\e[38;5;252m\]\h\[\e[0m\]:\[\e[38;5;142m\]\w\n\[\e[91;1
 
 alias l='ls -1'
 alias lf='ls -1 -f'
+alias lsc='ls --color=never'
 
 alias conda_en='source ~/miniconda3/bin/activate'
 alias conda_de='source ~/miniconda3/bin/deactivate'
@@ -21,6 +24,8 @@ export EDITOR='/usr/bin/nvim'
 
 alias antlr4='java -Xmx500M -cp "/usr/local/lib/antlr-4.13.2-complete.jar:$CLASSPATH" org.antlr.v4.Tool'
 alias grun='java -Xmx500M -cp "/usr/local/lib/antlr-4.13.2-complete.jar:$CLASSPATH" org.antlr.v4.gui.TestRig'
+
+alias findimagedupes='/home/matej/findimagedupes/findimagedupes'
 
 
 # alias wifi='nmcli'
